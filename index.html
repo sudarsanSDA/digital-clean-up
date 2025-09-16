@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Digital Clean-Up Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- =========== Intro Screen =========== -->
+    <div id="intro-screen" class="screen active">
+        <div class="content-box">
+            <svg class="intro-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M18.883 13.345C18.675 12.565 18 11.2 18 10V6.5A4.5 4.5 0 0013.5 2h-3A4.5 4.5 0 006 6.5V10c0 1.2-.675 2.565-.883 3.345A4 4 0 004 17v1.5A2.5 2.5 0 006.5 21h11a2.5 2.5 0 002.5-2.5V17a4 4 0 00-1.117-3.655z"
+                    stroke="#2575fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M10 2v3a2 2 0 002 2 2 2 0 002-2V2M8.5 21v-3.5a3.5 3.5 0 117 0V21" stroke="#2575fc"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <h1>Digital Clean-Up</h1>
+            <p class="tagline">Declutter Your Digital Backpack!</p>
+            <p class="description">
+                Your digital backpack is full of items! Some are important, but others are junk or unsafe apps. Drag
+                items to the correct bin to clean up your digital space and earn points!
+            </p>
+            <button id="start-game-btn">Start Cleaning</button>
+        </div>
+    </div>
+
+    <!-- =========== Main Game Screen =========== -->
+    <div id="game-screen" class="screen">
+        <div class="game-ui-container">
+            <header id="game-header">
+                <div id="level-display">Level 1</div>
+                <div id="items-left">Items Left: <span id="items-count">0</span></div>
+            </header>
+
+            <main class="workspace">
+                <div id="item-source" class="drop-zone">
+                    <h2>Digital Backpack</h2>
+                    <div id="item-grid"></div>
+                </div>
+
+                <div id="drop-targets">
+                    <div id="folders-container" class="drop-zone">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 6h16v12H4z" fill="#f0ad4e" fill-opacity=".3" />
+                            <path
+                                d="M20 6a2 2 0 00-2-2H9L7 6H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2z"
+                                stroke="#f0ad4e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>Keep Safe Files</span>
+                    </div>
+                    <div id="trash-can" class="drop-zone">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path class="trash-lid" d="M3 6h18m-9 9V9" stroke="#dc3545" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M9 3h6v3H9z" />
+                            <path d="M5 6v12a3 3 0 003 3h8a3 3 0 003-3V6" stroke="#dc3545" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>Delete Junk</span>
+                    </div>
+                </div>
+
+                <div id="bonus-round" class="hidden">
+                    <h2>Bonus Round: System Tune-Up!</h2>
+                    <p>Great work! Now for the final touches.</p>
+                    <button class="bonus-btn" data-action="update">Update Apps</button>
+                    <button class="bonus-btn" data-action="cache">Clear Cache</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- =========== Final Results Screen =========== -->
+    <div id="results-screen" class="screen">
+        <div class="content-box">
+            <svg class="results-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="#28a745" stroke-width="2" />
+                <path d="M12 18a6 6 0 100-12 6 6 0 000 12z" stroke="#28a745" stroke-width="2" stroke-dasharray="2 2" />
+                <path d="m9 12 2 2 4-4" stroke="#28a745" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+            <h2 id="results-title">Clean Up Complete!</h2>
+            <p id="results-score" class="tagline">You earned <strong>0</strong> Points!</p>
+            <p id="results-message" class="description"></p>
+            <button id="play-again-btn">Play Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
